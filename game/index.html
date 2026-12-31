@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble Lane Curling — Full Match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="sheet" width="1280" height="720"></canvas>
+
+    <div id="startScreen" class="overlay">
+      <h1>🥌 Pebble Lane Curling</h1>
+      <p class="tagline">A full curling match: 8 ends, 8 stones a team, hammer, sweeping &amp; curl.</p>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="ai" checked> Player vs AI</label>
+        <label><input type="radio" name="mode" value="pvp"> Player vs Player</label>
+      </div>
+      <div class="choices">
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Match length
+          <select id="ends">
+            <option value="8" selected>Full match — 8 ends</option>
+            <option value="4">Quick match — 4 ends</option>
+          </select>
+        </label>
+      </div>
+      <button id="startBtn" class="big">Start Match</button>
+      <p class="how">Aim with ← → or click the sheet · Power with ↑ ↓ or the slider · Q / E spin · Hold SPACE to charge, release to deliver · Hold S (or the Sweep button) to sweep while the stone slides.</p>
+    </div>
+
+    <div id="endOverlay" class="overlay hidden">
+      <h2 id="endTitle">End 1: Red scores 2</h2>
+      <p id="endDetail"></p>
+      <button id="nextEndBtn" class="big">Next End</button>
+    </div>
+
+    <div id="resultsScreen" class="overlay hidden">
+      <h2 id="resultsTitle">Red wins!</h2>
+      <table id="resultsTable"></table>
+      <button id="playAgainBtn" class="big">Play Again</button>
+      <button id="menuBtn" class="ghost">Main Menu</button>
+    </div>
+
+    <div id="helpOverlay" class="overlay hidden">
+      <h2>How to play</h2>
+      <p>Each team delivers 8 stones per end, alternating. The team without the hammer goes first; the hammer throws the last stone. After all 16 stones, the team with a stone closest to the button scores one point for every one of its stones closer than the opponent's closest stone.</p>
+      <p>Aim left or right, pick a power, choose a spin (the stone curls that way as it slows), then deliver. While the stone slides, hold S or the Sweep button to sweep: sweeping makes the stone travel farther and curl less — but sweeping stops once the stone reaches the house. A stone that never crosses the hog line, or leaves the sheet, is removed.</p>
+      <p>If the score is tied after 8 ends, an extra end decides the match.</p>
+      <button id="closeHelp" class="big">Close</button>
+    </div>
+  </div>
+
+  <aside id="side">
+    <h2>Pebble Lane</h2>
+    <div id="endLabel">End 1 / 8</div>
+    <div id="scoreboard">
+      <div class="team red"><span class="dot"></span> Red <b id="scoreRed">0</b><div class="stones" id="stonesRed"></div></div>
+      <div class="team yellow"><span class="dot"></span> Yellow <b id="scoreYellow">0</b><div class="stones" id="stonesYellow"></div></div>
+    </div>
+    <div id="hammerLabel">Hammer: Red 🔨</div>
+    <div id="turnLabel">Red to play</div>
+    <p id="message">Welcome to Pebble Lane!</p>
+
+    <div class="control">
+      <label>Aim <span id="aimVal">+0.0°</span></label>
+      <input id="aimSlider" type="range" min="-9" max="9" step="0.5" value="0">
+    </div>
+    <div class="control">
+      <label>Power <span id="powerVal">62%</span></label>
+      <input id="powerSlider" type="range" min="20" max="100" step="1" value="62">
+      <div id="powerBar"><div id="powerFill"></div></div>
+    </div>
+    <div class="control">
+      <label>Spin — <span id="spinLabel">Straight</span></label>
+      <div class="spinrow">
+        <button data-spin="-1">↶ Left</button>
+        <button data-spin="0" class="active">Straight</button>
+        <button data-spin="1">Right ↷</button>
+      </div>
+    </div>
+    <button id="deliverBtn" class="big">Deliver Stone 🥌</button>
+    <button id="sweepBtn" class="sweep">Hold to Sweep 🧹</button>
+    <div class="row">
+      <button id="muteBtn">🔊 Sound on</button>
+      <button id="helpBtn">How to play</button>
+      <button id="menuBtn2" class="ghost">Menu</button>
+    </div>
+    <p class="hint">Keys: ← → aim · ↑ ↓ power · Q/E spin · SPACE hold &amp; release to deliver · S sweep · M mute</p>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
