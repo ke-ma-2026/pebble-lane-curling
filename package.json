@@ -1,0 +1,12 @@
+{
+  "description": "Pebble Lane Curling \u2014 a complete offline curling game for make.fun's Make the best curling game bounty.",
+  "license": "MIT",
+  "name": "pebble-lane-curling",
+  "scripts": {
+    "build": "node main.ts",
+    "serve": "node serve.ts",
+    "test": "node --test tests/physics.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
